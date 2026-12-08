@@ -3,15 +3,20 @@
 @section('title', 'Pengaturan Sistem')
 
 @section('content')
-<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
-    <div>
-        <h4 class="fw-bold mb-1" style="color: #0c2b54;">Pengaturan Sistem</h4>
-        <p class="text-secondary small mb-0">Konfigurasi identitas situs, tampilan kamus, moderasi komentar, dan profil administrator</p>
+<div class="kei-page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="kei-icon-3d kei-icon-blue">
+            <i class="fas fa-cog"></i>
+        </div>
+        <div>
+            <h4 class="fw-bold mb-1" style="color: #0c2b54;">Pengaturan Sistem</h4>
+            <p class="text-secondary small mb-0">Konfigurasi identitas situs, tampilan kamus, moderasi komentar, dan profil administrator</p>
+        </div>
     </div>
 </div>
 
 @if ($errors->any())
-    <div class="alert alert-danger rounded-3 mb-4">
+    <div class="alert alert-danger kei-alert mb-4">
         <ul class="mb-0">
             @foreach ($errors->all() as $error)
                 <li>{{ $error }}</li>
@@ -23,13 +28,13 @@
 <div class="row g-4">
     <!-- Left: General & Feature Settings -->
     <div class="col-lg-7">
-        <div class="card border-0 rounded-4 shadow-sm" style="border: 1px solid #e2e8f0 !important;">
-            <div class="card-header bg-transparent py-3 px-4 border-bottom">
+        <div class="kei-card">
+            <div class="kei-card-header">
                 <h6 class="m-0 fw-bold" style="color: #0c2b54;">
                     <i class="fas fa-sliders-h text-primary me-2"></i>Pengaturan Umum & Fitur Kamus
                 </h6>
             </div>
-            <div class="card-body p-4">
+            <div class="card-body p-4 kei-form">
                 <form action="{{ route('admin.pengaturan.update') }}" method="POST">
                     @csrf
                     @method('PUT')
@@ -80,38 +85,46 @@
                     <hr class="my-4">
                     <h6 class="fw-bold text-dark mb-3">Kontrol Fitur</h6>
 
-                    <div class="d-flex flex-column gap-3 mb-4">
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" id="enable_comments" name="enable_comments" value="1"
-                                   {{ ($settings['enable_comments'] ?? '1') == '1' ? 'checked' : '' }}>
-                            <label class="form-check-label fw-semibold" for="enable_comments">Aktifkan Komentar Publik</label>
-                            <small class="d-block text-muted">Izinkan pengunjung mengirim komentar pada halaman detail kata.</small>
+                    <div class="d-flex flex-column gap-2 mb-4">
+                        <div class="p-3 rounded-4" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                            <div class="form-check form-switch mb-0">
+                                <input class="form-check-input" type="checkbox" id="enable_comments" name="enable_comments" value="1"
+                                       {{ ($settings['enable_comments'] ?? '1') == '1' ? 'checked' : '' }}>
+                                <label class="form-check-label fw-semibold" for="enable_comments">Aktifkan Komentar Publik</label>
+                                <small class="d-block text-muted">Izinkan pengunjung mengirim komentar pada halaman detail kata.</small>
+                            </div>
                         </div>
 
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" id="auto_approve_comments" name="auto_approve_comments" value="1"
-                                   {{ ($settings['auto_approve_comments'] ?? '0') == '1' ? 'checked' : '' }}>
-                            <label class="form-check-label fw-semibold" for="auto_approve_comments">Setujui Komentar Otomatis</label>
-                            <small class="d-block text-muted">Jika nonaktif, komentar baru akan masuk antrean moderasi admin.</small>
+                        <div class="p-3 rounded-4" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                            <div class="form-check form-switch mb-0">
+                                <input class="form-check-input" type="checkbox" id="auto_approve_comments" name="auto_approve_comments" value="1"
+                                       {{ ($settings['auto_approve_comments'] ?? '0') == '1' ? 'checked' : '' }}>
+                                <label class="form-check-label fw-semibold" for="auto_approve_comments">Setujui Komentar Otomatis</label>
+                                <small class="d-block text-muted">Jika nonaktif, komentar baru akan masuk antrean moderasi admin.</small>
+                            </div>
                         </div>
 
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" id="enable_registration" name="enable_registration" value="1"
-                                   {{ ($settings['enable_registration'] ?? '1') == '1' ? 'checked' : '' }}>
-                            <label class="form-check-label fw-semibold" for="enable_registration">Aktifkan Registrasi Pengguna</label>
-                            <small class="d-block text-muted">Izinkan pengguna baru mendaftar akun di website.</small>
+                        <div class="p-3 rounded-4" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                            <div class="form-check form-switch mb-0">
+                                <input class="form-check-input" type="checkbox" id="enable_registration" name="enable_registration" value="1"
+                                       {{ ($settings['enable_registration'] ?? '1') == '1' ? 'checked' : '' }}>
+                                <label class="form-check-label fw-semibold" for="enable_registration">Aktifkan Registrasi Pengguna</label>
+                                <small class="d-block text-muted">Izinkan pengguna baru mendaftar akun di website.</small>
+                            </div>
                         </div>
 
-                        <div class="form-check form-switch">
-                            <input class="form-check-input" type="checkbox" id="maintenance_mode" name="maintenance_mode" value="1"
-                                   {{ ($settings['maintenance_mode'] ?? '0') == '1' ? 'checked' : '' }}>
-                            <label class="form-check-label fw-semibold text-warning" for="maintenance_mode">Status Mode Pemeliharaan</label>
-                            <small class="d-block text-muted">Tandai sistem sedang dalam pemeliharaan terjadwal.</small>
+                        <div class="p-3 rounded-4" style="background: #fffbeb; border: 1px solid #fde68a;">
+                            <div class="form-check form-switch mb-0">
+                                <input class="form-check-input" type="checkbox" id="maintenance_mode" name="maintenance_mode" value="1"
+                                       {{ ($settings['maintenance_mode'] ?? '0') == '1' ? 'checked' : '' }}>
+                                <label class="form-check-label fw-semibold text-warning" for="maintenance_mode">Status Mode Pemeliharaan</label>
+                                <small class="d-block text-muted">Tandai sistem sedang dalam pemeliharaan terjadwal.</small>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="d-flex justify-content-end">
-                        <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">
+                    <div class="d-flex justify-content-end pt-2 border-top">
+                        <button type="submit" class="btn btn-kei-primary rounded-pill px-4">
                             <i class="fas fa-save me-2"></i>Simpan Pengaturan
                         </button>
                     </div>
@@ -122,13 +135,13 @@
 
     <!-- Right: Admin Account Profile & System Info -->
     <div class="col-lg-5">
-        <div class="card border-0 rounded-4 shadow-sm mb-4" style="border: 1px solid #e2e8f0 !important;">
-            <div class="card-header bg-transparent py-3 px-4 border-bottom">
+        <div class="kei-card mb-4">
+            <div class="kei-card-header">
                 <h6 class="m-0 fw-bold" style="color: #0c2b54;">
                     <i class="fas fa-user-shield text-primary me-2"></i>Profil Administrator
                 </h6>
             </div>
-            <div class="card-body p-4">
+            <div class="card-body p-4 kei-form">
                 <form action="{{ route('admin.pengaturan.profile') }}" method="POST">
                     @csrf
                     @method('PUT')
@@ -163,33 +176,33 @@
                         <input type="password" class="form-control" id="password_confirmation" name="password_confirmation">
                     </div>
 
-                    <div class="d-flex justify-content-end">
-                        <button type="submit" class="btn btn-outline-primary rounded-pill px-4 fw-semibold">
-                            <i class="fas fa-user-check me-2"></i>Perbarui Profil
+                    <div class="d-flex justify-content-end pt-2 border-top">
+                        <button type="submit" class="btn btn-kei-soft rounded-pill px-4">
+                            <i class="fas fa-user-check me-2 text-primary"></i>Perbarui Profil
                         </button>
                     </div>
                 </form>
             </div>
         </div>
 
-        <div class="card border-0 rounded-4 shadow-sm p-4" style="border: 1px solid #e2e8f0 !important;">
+        <div class="kei-card p-4">
             <h6 class="fw-bold text-dark mb-3"><i class="fas fa-server text-info me-2"></i>Informasi Lingkungan</h6>
-            <div class="small text-secondary d-flex flex-column gap-2">
+            <div class="small text-secondary d-flex flex-column gap-2 p-3 rounded-4" style="background: #f8fafc; border: 1px solid #e2e8f0;">
                 <div class="d-flex justify-content-between">
                     <span>Versi Laravel</span>
-                    <strong>{{ app()->version() }}</strong>
+                    <strong class="text-dark">{{ app()->version() }}</strong>
                 </div>
                 <div class="d-flex justify-content-between">
                     <span>Versi PHP</span>
-                    <strong>{{ PHP_VERSION }}</strong>
+                    <strong class="text-dark">{{ PHP_VERSION }}</strong>
                 </div>
                 <div class="d-flex justify-content-between">
                     <span>Database Driver</span>
-                    <strong>{{ config('database.default') }}</strong>
+                    <strong class="text-dark">{{ config('database.default') }}</strong>
                 </div>
                 <div class="d-flex justify-content-between">
                     <span>Timezone</span>
-                    <strong>{{ config('app.timezone') }}</strong>
+                    <strong class="text-dark">{{ config('app.timezone') }}</strong>
                 </div>
             </div>
         </div>

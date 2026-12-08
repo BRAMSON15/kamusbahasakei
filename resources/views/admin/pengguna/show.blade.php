@@ -3,16 +3,21 @@
 @section('title', 'Detail Pengguna')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-        <h4 class="fw-bold mb-1" style="color: #0c2b54;">Detail Pengguna</h4>
-        <p class="text-secondary small mb-0">Informasi akun dan kata favorit pengguna</p>
+<div class="kei-page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="kei-icon-3d kei-icon-purple">
+            <i class="fas fa-user-circle"></i>
+        </div>
+        <div>
+            <h4 class="fw-bold mb-1" style="color: #0c2b54;">Detail Pengguna</h4>
+            <p class="text-secondary small mb-0">Informasi akun dan kata favorit pengguna</p>
+        </div>
     </div>
     <div class="d-flex gap-2">
-        <a href="{{ route('admin.pengguna.index') }}" class="btn btn-outline-secondary rounded-pill px-3 fw-semibold">
+        <a href="{{ route('admin.pengguna.index') }}" class="btn btn-kei-soft rounded-pill px-3 py-2">
             <i class="fas fa-arrow-left me-1"></i> Kembali
         </a>
-        <a href="{{ route('admin.pengguna.edit', $pengguna->id) }}" class="btn btn-warning rounded-pill px-3 fw-semibold">
+        <a href="{{ route('admin.pengguna.edit', $pengguna->id) }}" class="btn btn-kei-warning rounded-pill px-3 py-2">
             <i class="fas fa-pen me-1"></i> Edit
         </a>
     </div>
@@ -20,9 +25,8 @@
 
 <div class="row g-4">
     <div class="col-lg-4">
-        <div class="card border-0 rounded-4 shadow-sm p-4 text-center" style="border: 1px solid #e2e8f0 !important;">
-            <div class="rounded-circle d-inline-flex align-items-center justify-content-center fw-bold text-white mx-auto mb-3"
-                 style="width: 72px; height: 72px; font-size: 1.7rem; background: {{ $pengguna->isAdmin() ? '#8b5cf6' : '#0284c7' }};">
+        <div class="kei-card p-4 text-center">
+            <div class="kei-icon-3d {{ $pengguna->isAdmin() ? 'kei-icon-purple' : 'kei-icon-blue' }} mx-auto mb-3" style="width: 72px; height: 72px; font-size: 1.7rem;">
                 {{ strtoupper(substr($pengguna->name, 0, 1)) }}
             </div>
             <h5 class="fw-bold mb-1">{{ $pengguna->name }}</h5>
@@ -40,16 +44,16 @@
     </div>
 
     <div class="col-lg-8">
-        <div class="card border-0 rounded-4 shadow-sm" style="border: 1px solid #e2e8f0 !important;">
-            <div class="card-header bg-transparent py-3 px-4 border-bottom">
+        <div class="kei-card">
+            <div class="kei-card-header">
                 <h6 class="m-0 fw-bold" style="color: #0c2b54;">Kata Favorit Pengguna</h6>
             </div>
             <div class="card-body p-0">
                 @if($pengguna->favorits->count() > 0)
                     <div class="table-responsive">
-                        <table class="table table-hover align-middle mb-0">
-                            <thead style="background: #f8fafc;">
-                                <tr class="small text-secondary fw-bold text-uppercase">
+                        <table class="table table-hover kei-table mb-0">
+                            <thead>
+                                <tr>
                                     <th class="ps-4">Kata</th>
                                     <th>Kategori</th>
                                     <th class="pe-4">Disimpan Pada</th>
@@ -65,7 +69,7 @@
                                                 </a>
                                             </td>
                                             <td>
-                                                <span class="badge bg-light text-primary rounded-pill">
+                                                <span class="badge bg-light text-primary border rounded-pill">
                                                     {{ $favorit->kata->kategori->nama ?? 'Umum' }}
                                                 </span>
                                             </td>

@@ -3,22 +3,32 @@
 @section('title', 'Tambah Komentar')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-        <h4 class="fw-bold mb-1" style="color: #0c2b54;">Tambah Komentar / Masukan</h4>
-        <p class="text-secondary small mb-0">Tambahkan komentar atau catatan untuk kosakata kamus</p>
+<div class="kei-page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="kei-icon-3d kei-icon-amber">
+            <i class="fas fa-comment-medical"></i>
+        </div>
+        <div>
+            <h4 class="fw-bold mb-1" style="color: #0c2b54;">Tambah Komentar / Masukan</h4>
+            <p class="text-secondary small mb-0">Tambahkan komentar atau catatan untuk kosakata kamus</p>
+        </div>
     </div>
-    <a href="{{ route('admin.komentar.index') }}" class="btn btn-outline-secondary rounded-pill px-3 fw-semibold">
+    <a href="{{ route('admin.komentar.index') }}" class="btn btn-kei-soft rounded-pill px-4 py-2">
         <i class="fas fa-arrow-left me-1"></i> Kembali
     </a>
 </div>
 
 <div class="row">
     <div class="col-lg-8">
-        <div class="card border-0 rounded-4 shadow-sm" style="border: 1px solid #e2e8f0 !important;">
-            <div class="card-body p-4">
+        <div class="kei-card">
+            <div class="kei-card-header">
+                <h6 class="m-0 fw-bold" style="color: #0c2b54;">
+                    <i class="fas fa-pen text-primary me-2"></i>Form Komentar
+                </h6>
+            </div>
+            <div class="card-body p-4 kei-form">
                 @if ($errors->any())
-                    <div class="alert alert-danger rounded-3">
+                    <div class="alert alert-danger kei-alert mb-4">
                         <ul class="mb-0">
                             @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>
@@ -75,9 +85,9 @@
                         <textarea class="form-control @error('balasan_admin') is-invalid @enderror" id="balasan_admin" name="balasan_admin" rows="3">{{ old('balasan_admin') }}</textarea>
                     </div>
 
-                    <div class="d-flex justify-content-end gap-2">
-                        <a href="{{ route('admin.komentar.index') }}" class="btn btn-light rounded-pill px-4">Batal</a>
-                        <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">
+                    <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+                        <a href="{{ route('admin.komentar.index') }}" class="btn btn-kei-soft rounded-pill px-4">Batal</a>
+                        <button type="submit" class="btn btn-kei-primary rounded-pill px-4">
                             <i class="fas fa-save me-2"></i>Simpan Komentar
                         </button>
                     </div>

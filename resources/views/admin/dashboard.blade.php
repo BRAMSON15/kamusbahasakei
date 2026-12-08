@@ -5,104 +5,87 @@
 @push('styles')
 <style>
     .admin-banner-card {
-        background: linear-gradient(90deg, #bae6fd 0%, #e0f2fe 55%, transparent 100%), 
+        background: linear-gradient(110deg, #dff1ff 0%, #eff8ff 54%, rgba(255, 255, 255, 0.72) 100%),
                     url('{{ asset('images/kei_wooden_sign.jpg') }}') no-repeat right center;
         background-size: cover;
-        border-radius: 20px;
+        border-radius: 24px;
         overflow: hidden;
-        border: 1px solid #bae6fd;
+        border: 1px solid rgba(186, 230, 253, 0.9);
+        box-shadow: 0 18px 36px -12px rgba(2, 132, 199, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.95);
         position: relative;
     }
-    
-    .admin-stat-card {
-        background: #ffffff;
+
+    .tagline-pill-3d {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 249, 255, 0.9) 100%);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        box-shadow: 0 10px 24px -6px rgba(12, 43, 84, 0.16), inset 0 1px 0 #ffffff;
+    }
+
+    .quick-action-btn {
+        background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
         border-radius: 18px;
         border: 1px solid #e2e8f0;
-        padding: 22px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
-        transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .admin-stat-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 10px 24px rgba(2, 132, 199, 0.08);
-    }
-    
-    .stat-square-icon {
-        width: 52px;
-        height: 52px;
-        border-radius: 14px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.4rem;
-        margin-bottom: 14px;
-    }
-    
-    .quick-action-btn {
-        background: #ffffff;
-        border-radius: 16px;
-        border: 1px solid #e2e8f0;
-        padding: 16px 12px;
+        box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+        padding: 16px 10px;
         text-align: center;
         text-decoration: none;
-        transition: all 0.2s ease;
+        transition: all 0.22s ease;
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 8px;
     }
     .quick-action-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+        transform: translateY(-4px);
+        border-color: #bae6fd;
+        box-shadow: 0 14px 26px -8px rgba(2, 132, 199, 0.2), inset 0 1px 0 #ffffff;
     }
     .action-icon-circle {
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.2rem;
+        font-size: 1.15rem;
         color: #ffffff;
+        box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 16px -4px rgba(15, 23, 42, 0.22);
     }
-    
-    .table-modern th {
-        font-size: 0.78rem;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        color: #64748b;
-        font-weight: 700;
-        background-color: #f8fafc;
-        border-bottom: 1px solid #e2e8f0;
-        padding: 12px 14px;
+
+    .activity-item-3d {
+        border-radius: 14px;
+        padding: 8px 10px;
+        transition: all 0.18s ease;
+        border: 1px solid transparent;
     }
-    .table-modern td {
-        padding: 12px 14px;
-        vertical-align: middle;
-        font-size: 0.88rem;
-        border-bottom: 1px solid #f1f5f9;
+    .activity-item-3d:hover {
+        background: #f4f9ff;
+        border-color: #dbeafe;
+        transform: translateX(3px);
     }
 </style>
 @endpush
 
 @section('content')
 
-<!-- ==========================================
-     1. WELCOME BANNER (SESUAI SKETSA 1)
-     ========================================== -->
-<div class="admin-banner-card p-4 p-md-5 mb-4 shadow-sm">
+<!-- 1. WELCOME BANNER -->
+<div class="admin-banner-card p-4 p-md-5 mb-4">
     <div class="row align-items-center">
         <div class="col-lg-7">
-            <h2 class="fw-extrabold mb-2" style="color: #0c2b54; font-size: 2rem;">
-                Selamat Datang, Administrator!
+            <span class="badge rounded-pill bg-white text-primary px-3 py-2 shadow-sm mb-3 fw-bold" style="font-size: 0.74rem; letter-spacing: 0.4px;">
+                <i class="fas fa-sparkles me-1 text-warning"></i> PANEL KENDALI KAMUS DIGITAL
+            </span>
+            <h2 class="fw-extrabold mb-2" style="color: #0c2b54; font-size: 2rem; letter-spacing: -0.5px;">
+                Selamat Datang, {{ Auth::user()->name ?? 'Administrator' }}!
             </h2>
-            <p class="mb-0 text-secondary" style="font-size: 1.05rem; max-width: 500px; line-height: 1.6;">
-                Kelola dan pantau seluruh data pada Kamus Bahasa Kei dengan mudah dan efisien.
+            <p class="mb-0 text-secondary" style="font-size: 1.02rem; max-width: 520px; line-height: 1.6;">
+                Kelola kosakata, kategori tematik, pengguna, dan moderasi komentar Kamus Bahasa Kei dengan cepat dan terstruktur.
             </p>
         </div>
         <div class="col-lg-5 text-end d-none d-lg-block">
-            <div class="d-inline-block px-4 py-2 rounded-pill shadow-sm" style="background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(4px);">
-                <span class="fst-italic fw-bold text-primary" style="font-size: 1.05rem;">
+            <div class="d-inline-block px-4 py-2 rounded-pill tagline-pill-3d">
+                <span class="fst-italic fw-bold text-primary" style="font-size: 1.02rem;">
                     "{{ $siteTagline ?? 'Bahasa Kei Warisan Budaya Kita' }}"
                 </span>
             </div>
@@ -110,76 +93,82 @@
     </div>
 </div>
 
-<!-- ==========================================
-     2. 4 STAT CARDS (SESUAI SKETSA 1)
-     ========================================== -->
+<!-- 2. 4 STAT CARDS (NON-FLAT) -->
 <div class="row g-3 mb-4">
-    <!-- Total Kata -->
     <div class="col-xl-3 col-sm-6">
         <a href="{{ route('admin.kata.index') }}" class="text-decoration-none">
-            <div class="admin-stat-card">
-                <div class="stat-square-icon" style="background: #e0f2fe; color: #0284c7;">
-                    <i class="fas fa-book-open"></i>
+            <div class="kei-stat-card">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="kei-icon-3d kei-icon-blue">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <span class="badge rounded-pill bg-primary-subtle text-primary px-2 py-1" style="font-size: 0.72rem;">Kosakata</span>
                 </div>
                 <h3 class="fw-extrabold mb-1" style="color: #0f172a;">
                     {{ number_format($totalKata, 0, ',', '.') }}
                 </h3>
                 <span class="text-secondary small fw-semibold d-block mb-2">Total Kata</span>
-                <div class="small fw-semibold" style="color: #10b981;">
+                <div class="small fw-semibold" style="color: #059669;">
                     <i class="fas fa-check-circle me-1"></i> {{ number_format($kataAktif ?? $totalKata, 0, ',', '.') }} kata aktif
                 </div>
             </div>
         </a>
     </div>
 
-    <!-- Kategori -->
     <div class="col-xl-3 col-sm-6">
         <a href="{{ route('admin.kategori.index') }}" class="text-decoration-none">
-            <div class="admin-stat-card">
-                <div class="stat-square-icon" style="background: #d1fae5; color: #10b981;">
-                    <i class="fas fa-th-large"></i>
+            <div class="kei-stat-card">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="kei-icon-3d kei-icon-green">
+                        <i class="fas fa-th-large"></i>
+                    </div>
+                    <span class="badge rounded-pill bg-success-subtle text-success px-2 py-1" style="font-size: 0.72rem;">Tematik</span>
                 </div>
                 <h3 class="fw-extrabold mb-1" style="color: #0f172a;">
                     {{ number_format($totalKategori, 0, ',', '.') }}
                 </h3>
                 <span class="text-secondary small fw-semibold d-block mb-2">Kategori</span>
-                <div class="small fw-semibold" style="color: #10b981;">
+                <div class="small fw-semibold" style="color: #059669;">
                     <i class="fas fa-layer-group me-1"></i> Ranah tematik aktif
                 </div>
             </div>
         </a>
     </div>
 
-    <!-- Pengguna -->
     <div class="col-xl-3 col-sm-6">
         <a href="{{ route('admin.pengguna.index') }}" class="text-decoration-none">
-            <div class="admin-stat-card">
-                <div class="stat-square-icon" style="background: #ede9fe; color: #8b5cf6;">
-                    <i class="fas fa-user-friends"></i>
+            <div class="kei-stat-card">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="kei-icon-3d kei-icon-purple">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <span class="badge rounded-pill px-2 py-1" style="background: #ede9fe; color: #7c3aed; font-size: 0.72rem;">Akun</span>
                 </div>
                 <h3 class="fw-extrabold mb-1" style="color: #0f172a;">
                     {{ number_format($totalPengguna, 0, ',', '.') }}
                 </h3>
                 <span class="text-secondary small fw-semibold d-block mb-2">Pengguna</span>
-                <div class="small fw-semibold" style="color: #8b5cf6;">
+                <div class="small fw-semibold" style="color: #7c3aed;">
                     <i class="fas fa-users me-1"></i> Akun terdaftar
                 </div>
             </div>
         </a>
     </div>
 
-    <!-- Komentar -->
     <div class="col-xl-3 col-sm-6">
         <a href="{{ route('admin.komentar.index') }}" class="text-decoration-none">
-            <div class="admin-stat-card">
-                <div class="stat-square-icon" style="background: #fef3c7; color: #f59e0b;">
-                    <i class="fas fa-comment-dots"></i>
+            <div class="kei-stat-card">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="kei-icon-3d kei-icon-amber">
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+                    <span class="badge rounded-pill bg-warning-subtle text-warning px-2 py-1" style="font-size: 0.72rem;">Interaksi</span>
                 </div>
                 <h3 class="fw-extrabold mb-1" style="color: #0f172a;">
                     {{ number_format($totalKomentar, 0, ',', '.') }}
                 </h3>
                 <span class="text-secondary small fw-semibold d-block mb-2">Komentar</span>
-                <div class="small fw-semibold" style="color: {{ ($komentarPending ?? 0) > 0 ? '#f59e0b' : '#10b981' }};">
+                <div class="small fw-semibold" style="color: {{ ($komentarPending ?? 0) > 0 ? '#d97706' : '#059669' }};">
                     <i class="fas fa-clock me-1"></i> {{ $komentarPending ?? 0 }} menunggu moderasi
                 </div>
             </div>
@@ -187,24 +176,21 @@
     </div>
 </div>
 
-<!-- ==========================================
-     3. CHARTS, POPULAR WORDS, & ACTIONS (SESUAI SKETSA 1)
-     ========================================== -->
+<!-- 3. CHARTS, POPULAR WORDS, & ACTIONS -->
 <div class="row g-4 mb-4">
-    
-    <!-- Donut Chart: Statistik Kata Berdasarkan Kategori -->
+    <!-- Donut Chart -->
     <div class="col-xl-5 col-lg-6">
-        <div class="card border-0 rounded-4 shadow-sm p-4 h-100" style="border: 1px solid #e2e8f0 !important;">
+        <div class="kei-card p-4 h-100">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h6 class="fw-bold mb-0 text-dark">Statistik Kata Berdasarkan Kategori</h6>
-                <a href="{{ route('admin.statistik.index') }}" class="small text-primary text-decoration-none fw-semibold">
+                <a href="{{ route('admin.statistik.index') }}" class="btn btn-sm btn-kei-soft rounded-pill px-3">
                     Detail <i class="fas fa-arrow-right ms-1"></i>
                 </a>
             </div>
             
             <div class="row align-items-center my-auto">
                 <div class="col-sm-6 position-relative text-center">
-                    <canvas id="categoryDonutChart" height="200"></canvas>
+                    <canvas id="categoryDonutChart" height="210"></canvas>
                     <div class="position-absolute top-50 start-50 translate-middle text-center" style="pointer-events: none;">
                         <h5 class="fw-extrabold mb-0" style="color: #0c2b54;">{{ number_format($totalKata, 0, ',', '.') }}</h5>
                         <small class="text-muted" style="font-size: 0.72rem;">Total Kata</small>
@@ -217,11 +203,11 @@
                             @php
                                 $pct = $totalKata > 0 ? round(($statKat->katas_count / $totalKata) * 100) : 0;
                             @endphp
-                            <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex justify-content-between align-items-center py-1 px-2 rounded-3" style="background: #f8fafc;">
                                 <span class="text-truncate me-2">
                                     <i class="fas fa-circle me-2" style="color: {{ $statKat->warna ?? '#0284c7' }}; font-size: 0.65rem;"></i>{{ $statKat->nama }}
                                 </span>
-                                <strong class="flex-shrink-0">{{ $statKat->katas_count }} ({{ $pct }}%)</strong>
+                                <strong class="flex-shrink-0 text-dark">{{ $statKat->katas_count }} <span class="text-muted fw-normal">({{ $pct }}%)</span></strong>
                             </div>
                         @empty
                             <p class="text-muted mb-0">Belum ada kategori</p>
@@ -232,12 +218,12 @@
         </div>
     </div>
 
-    <!-- Table: Kata Populer (Sesuai Sketsa 1) -->
+    <!-- Table: Kata Populer -->
     <div class="col-xl-4 col-lg-6">
-        <div class="card border-0 rounded-4 shadow-sm p-4 h-100" style="border: 1px solid #e2e8f0 !important;">
+        <div class="kei-card p-4 h-100">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <h6 class="fw-bold mb-0 text-dark">Kata Populer</h6>
-                <a href="{{ route('admin.kata.index', ['sort' => 'populer']) }}" class="small text-primary text-decoration-none fw-semibold">
+                <a href="{{ route('admin.kata.index', ['sort' => 'populer']) }}" class="btn btn-sm btn-kei-soft rounded-pill px-3">
                     Lihat Semua <i class="fas fa-arrow-right ms-1"></i>
                 </a>
             </div>
@@ -257,11 +243,13 @@
                             <tr>
                                 <td class="ps-0 fw-semibold text-muted">{{ $index + 1 }}</td>
                                 <td>
-                                    <strong class="text-dark">{{ $kata->kata }}</strong>
+                                    <a href="{{ route('admin.kata.show', $kata->id) }}" class="text-decoration-none">
+                                        <strong class="text-dark">{{ $kata->kata }}</strong>
+                                    </a>
                                 </td>
                                 <td>
-                                    <span class="badge rounded-pill px-2 py-1 small fw-semibold" 
-                                          style="background: {{ $kata->kategori->warna ?? '#0284c7' }}15; color: {{ $kata->kategori->warna ?? '#0284c7' }};">
+                                    <span class="badge rounded-pill px-2 py-1 small fw-semibold shadow-sm" 
+                                          style="background: {{ $kata->kategori->warna ?? '#0284c7' }}18; color: {{ $kata->kategori->warna ?? '#0284c7' }}; border: 1px solid {{ $kata->kategori->warna ?? '#0284c7' }}30;">
                                         {{ $kata->kategori->nama ?? 'Umum' }}
                                     </span>
                                 </td>
@@ -280,16 +268,15 @@
         </div>
     </div>
 
-    <!-- Aksi Cepat & Aktivitas Terbaru (Sesuai Sketsa 1) -->
+    <!-- Aksi Cepat & Aktivitas Terbaru -->
     <div class="col-xl-3 col-lg-12">
         <div class="d-flex flex-column gap-3 h-100">
-            <!-- Aksi Cepat (2x2 Grid) -->
-            <div class="card border-0 rounded-4 shadow-sm p-3" style="border: 1px solid #e2e8f0 !important;">
+            <div class="kei-card p-3">
                 <h6 class="fw-bold mb-3 text-dark px-1">Aksi Cepat</h6>
                 <div class="row g-2">
                     <div class="col-6">
                         <a href="{{ route('admin.kata.create') }}" class="quick-action-btn">
-                            <div class="action-icon-circle bg-primary">
+                            <div class="action-icon-circle kei-icon-blue">
                                 <i class="fas fa-plus"></i>
                             </div>
                             <span class="fw-bold text-dark small" style="font-size: 0.78rem;">Tambah Kata</span>
@@ -298,7 +285,7 @@
                     </div>
                     <div class="col-6">
                         <a href="{{ route('admin.kategori.index') }}" class="quick-action-btn">
-                            <div class="action-icon-circle" style="background: #10b981;">
+                            <div class="action-icon-circle kei-icon-green">
                                 <i class="fas fa-th-large"></i>
                             </div>
                             <span class="fw-bold text-dark small" style="font-size: 0.78rem;">Kelola Kategori</span>
@@ -307,7 +294,7 @@
                     </div>
                     <div class="col-6">
                         <a href="{{ route('admin.pengguna.index') }}" class="quick-action-btn">
-                            <div class="action-icon-circle" style="background: #8b5cf6;">
+                            <div class="action-icon-circle kei-icon-purple">
                                 <i class="fas fa-user-friends"></i>
                             </div>
                             <span class="fw-bold text-dark small" style="font-size: 0.78rem;">Kelola Pengguna</span>
@@ -316,7 +303,7 @@
                     </div>
                     <div class="col-6">
                         <a href="{{ route('admin.komentar.index') }}" class="quick-action-btn">
-                            <div class="action-icon-circle" style="background: #f59e0b;">
+                            <div class="action-icon-circle kei-icon-amber">
                                 <i class="fas fa-comment-dots"></i>
                             </div>
                             <span class="fw-bold text-dark small" style="font-size: 0.78rem;">Lihat Komentar</span>
@@ -326,17 +313,16 @@
                 </div>
             </div>
 
-            <!-- Aktivitas Terbaru -->
-            <div class="card border-0 rounded-4 shadow-sm p-3 flex-grow-1" style="border: 1px solid #e2e8f0 !important;">
+            <div class="kei-card p-3 flex-grow-1">
                 <div class="d-flex justify-content-between align-items-center mb-2 px-1">
                     <h6 class="fw-bold mb-0 text-dark">Aktivitas Terbaru</h6>
-                    <a href="{{ route('admin.kata.index') }}" class="small text-primary text-decoration-none" style="font-size: 0.78rem;">Lihat Semua <i class="fas fa-arrow-right"></i></a>
+                    <a href="{{ route('admin.kata.index') }}" class="small text-primary text-decoration-none fw-semibold" style="font-size: 0.78rem;">Lihat Semua <i class="fas fa-arrow-right"></i></a>
                 </div>
                 
-                <div class="d-flex flex-column gap-2 small">
+                <div class="d-flex flex-column gap-1 small">
                     @forelse($aktivitasTerbaru as $act)
-                        <a href="{{ $act['url'] }}" class="d-flex align-items-start gap-2 p-1 text-decoration-none rounded-2 hover-bg-light">
-                            <div class="rounded-circle p-2 d-flex align-items-center justify-content-center text-white flex-shrink-0" style="width: 28px; height: 28px; background: {{ $act['color'] }}; font-size: 0.75rem;">
+                        <a href="{{ $act['url'] }}" class="d-flex align-items-start gap-2 activity-item-3d text-decoration-none">
+                            <div class="rounded-circle p-2 d-flex align-items-center justify-content-center text-white flex-shrink-0 shadow-sm" style="width: 30px; height: 30px; background: {{ $act['color'] }}; font-size: 0.75rem;">
                                 <i class="fas {{ $act['icon'] }}"></i>
                             </div>
                             <div class="flex-grow-1" style="line-height: 1.3;">
@@ -350,25 +336,21 @@
                     @endforelse
                 </div>
             </div>
-
         </div>
     </div>
-
 </div>
 
-<!-- ==========================================
-     4. DATA TERBARU TABLE (SESUAI SKETSA 1)
-     ========================================== -->
-<div class="card border-0 rounded-4 shadow-sm p-4 mb-4" style="border: 1px solid #e2e8f0 !important;">
-    <div class="d-flex justify-content-between align-items-center mb-3">
+<!-- 4. DATA TERBARU TABLE -->
+<div class="kei-card mb-4">
+    <div class="kei-card-header d-flex justify-content-between align-items-center">
         <h5 class="fw-bold mb-0 text-dark">Data Terbaru</h5>
-        <a href="{{ route('admin.kata.create') }}" class="btn btn-sm btn-primary rounded-pill px-3 py-1 fw-semibold">
+        <a href="{{ route('admin.kata.create') }}" class="btn btn-sm btn-kei-primary rounded-pill px-3 py-2">
             <i class="fas fa-plus me-1"></i> Tambah Kata
         </a>
     </div>
     
     <div class="table-responsive">
-        <table class="table table-hover table-modern mb-0">
+        <table class="table table-hover kei-table mb-0">
             <thead>
                 <tr>
                     <th style="width: 50px;">No</th>
@@ -376,7 +358,7 @@
                     <th>Kategori</th>
                     <th>Arti</th>
                     <th>Ditambahkan Pada</th>
-                    <th class="text-center" style="width: 90px;">Status</th>
+                    <th class="text-center" style="width: 110px;">Status</th>
                 </tr>
             </thead>
             <tbody>
@@ -390,7 +372,7 @@
                         </td>
                         <td>
                             <span class="badge rounded-pill px-3 py-1 fw-semibold" 
-                                  style="background: {{ $kata->kategori->warna ?? '#0284c7' }}15; color: {{ $kata->kategori->warna ?? '#0284c7' }};">
+                                  style="background: {{ $kata->kategori->warna ?? '#0284c7' }}18; color: {{ $kata->kategori->warna ?? '#0284c7' }}; border: 1px solid {{ $kata->kategori->warna ?? '#0284c7' }}30;">
                                 {{ $kata->kategori->nama ?? 'Umum' }}
                             </span>
                         </td>
@@ -402,9 +384,9 @@
                         </td>
                         <td class="text-center">
                             @if($index < 2)
-                                <span class="badge rounded-pill bg-success px-3 py-1 fw-semibold">Baru</span>
+                                <span class="badge rounded-pill bg-success-subtle text-success px-3 py-1 fw-semibold shadow-sm">Baru</span>
                             @else
-                                <span class="badge rounded-pill bg-light text-secondary px-3 py-1 fw-semibold">Aktif</span>
+                                <span class="badge rounded-pill bg-light text-secondary px-3 py-1 fw-semibold border">Aktif</span>
                             @endif
                         </td>
                     </tr>
@@ -434,14 +416,15 @@ document.addEventListener('DOMContentLoaded', function() {
                 datasets: [{
                     data: dataValues,
                     backgroundColor: colors,
-                    borderWidth: 0,
-                    hoverOffset: 4
+                    borderWidth: 2,
+                    borderColor: '#ffffff',
+                    hoverOffset: 6
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                cutout: '72%',
+                cutout: '70%',
                 plugins: {
                     legend: {
                         display: false

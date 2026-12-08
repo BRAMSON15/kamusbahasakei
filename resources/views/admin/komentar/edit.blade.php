@@ -3,22 +3,32 @@
 @section('title', 'Edit & Moderasi Komentar')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-        <h4 class="fw-bold mb-1" style="color: #0c2b54;">Edit & Moderasi Komentar</h4>
-        <p class="text-secondary small mb-0">Ubah status moderasi atau berikan balasan resmi administrator</p>
+<div class="kei-page-header d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+    <div class="d-flex align-items-center gap-3">
+        <div class="kei-icon-3d kei-icon-amber">
+            <i class="fas fa-comment-dots"></i>
+        </div>
+        <div>
+            <h4 class="fw-bold mb-1" style="color: #0c2b54;">Edit & Moderasi Komentar</h4>
+            <p class="text-secondary small mb-0">Ubah status moderasi atau berikan balasan resmi administrator</p>
+        </div>
     </div>
-    <a href="{{ route('admin.komentar.index') }}" class="btn btn-outline-secondary rounded-pill px-3 fw-semibold">
+    <a href="{{ route('admin.komentar.index') }}" class="btn btn-kei-soft rounded-pill px-4 py-2">
         <i class="fas fa-arrow-left me-1"></i> Kembali
     </a>
 </div>
 
 <div class="row g-4">
     <div class="col-lg-8">
-        <div class="card border-0 rounded-4 shadow-sm" style="border: 1px solid #e2e8f0 !important;">
-            <div class="card-body p-4">
+        <div class="kei-card">
+            <div class="kei-card-header">
+                <h6 class="m-0 fw-bold" style="color: #0c2b54;">
+                    <i class="fas fa-reply text-warning me-2"></i>Form Moderasi & Balasan
+                </h6>
+            </div>
+            <div class="card-body p-4 kei-form">
                 @if ($errors->any())
-                    <div class="alert alert-danger rounded-3">
+                    <div class="alert alert-danger kei-alert mb-4">
                         <ul class="mb-0">
                             @foreach ($errors->all() as $error)
                                 <li>{{ $error }}</li>
@@ -78,9 +88,9 @@
                                   placeholder="Tulis balasan atau klarifikasi resmi dari admin...">{{ old('balasan_admin', $komentar->balasan_admin) }}</textarea>
                     </div>
 
-                    <div class="d-flex justify-content-end gap-2">
-                        <a href="{{ route('admin.komentar.index') }}" class="btn btn-light rounded-pill px-4">Batal</a>
-                        <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold">
+                    <div class="d-flex justify-content-end gap-2 pt-2 border-top">
+                        <a href="{{ route('admin.komentar.index') }}" class="btn btn-kei-soft rounded-pill px-4">Batal</a>
+                        <button type="submit" class="btn btn-kei-primary rounded-pill px-4">
                             <i class="fas fa-save me-2"></i>Simpan Perubahan
                         </button>
                     </div>
@@ -90,15 +100,17 @@
     </div>
 
     <div class="col-lg-4">
-        <div class="card border-0 rounded-4 shadow-sm p-4" style="border: 1px solid #e2e8f0 !important;">
-            <h6 class="fw-bold text-dark mb-3">Informasi Komentar</h6>
-            <div class="small text-secondary d-flex flex-column gap-2">
+        <div class="kei-card p-4">
+            <h6 class="fw-bold text-dark mb-3">
+                <i class="fas fa-info-circle text-primary me-2"></i>Informasi Komentar
+            </h6>
+            <div class="small text-secondary d-flex flex-column gap-2 p-3 rounded-4" style="background: #f8fafc; border: 1px solid #e2e8f0;">
                 <div><strong>Pengirim:</strong> {{ $komentar->nama }}</div>
                 <div><strong>Email:</strong> {{ $komentar->email ?: '-' }}</div>
                 <div>
                     <strong>Kata:</strong>
                     @if($komentar->kata)
-                        <a href="{{ route('admin.kata.show', $komentar->kata->id) }}" class="text-primary text-decoration-none">
+                        <a href="{{ route('admin.kata.show', $komentar->kata->id) }}" class="text-primary text-decoration-none fw-semibold">
                             {{ $komentar->kata->kata }}
                         </a>
                     @else

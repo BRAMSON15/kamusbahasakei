@@ -5,58 +5,90 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login - Kamus Bahasa Kei</title>
     
-    <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Bootstrap CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background: linear-gradient(135deg, #0f1d36 0%, #0c2b54 50%, #0369a1 100%);
+            background:
+                radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.16) 0%, transparent 40%),
+                linear-gradient(135deg, #09152b 0%, #0c2b54 52%, #0369a1 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             position: relative;
+            overflow-x: hidden;
         }
         
         .admin-login-card {
-            background: #ffffff;
-            border-radius: 24px;
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+            background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+            border-radius: 28px;
+            box-shadow: 0 30px 60px -15px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.2);
             overflow: hidden;
             max-width: 440px;
             width: 100%;
-            border: 1px solid rgba(255, 255, 255, 0.15);
+            margin: 0 auto;
         }
         
         .admin-header {
             background: linear-gradient(135deg, #0c2b54 0%, #0284c7 100%);
             color: white;
-            padding: 2.2rem 2rem;
+            padding: 2.3rem 2rem;
             text-align: center;
+            position: relative;
+            box-shadow: inset 0 -1px 0 rgba(255,255,255,0.2);
+        }
+
+        .login-emblem-3d {
+            display: inline-flex;
+            padding: 14px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 12px 24px rgba(0,0,0,0.2);
+            margin-bottom: 14px;
         }
         
-        .btn-admin {
-            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+        .login-input-group {
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #cbd5e1;
+            box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.04);
+            background: #ffffff;
+            transition: all 0.2s ease;
+        }
+        .login-input-group:focus-within {
+            border-color: #0ea5e9;
+            box-shadow: 0 6px 16px -4px rgba(2, 132, 199, 0.2), 0 0 0 4px rgba(2, 132, 199, 0.12);
+        }
+        .login-input-group .form-control,
+        .login-input-group .input-group-text,
+        .login-input-group .btn {
             border: none;
-            padding: 12px;
+            box-shadow: none !important;
+            background: transparent;
+        }
+
+        .btn-admin {
+            background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
+            border: 1px solid #0284c7;
+            padding: 13px;
             font-weight: 700;
-            border-radius: 50px;
+            border-radius: 14px;
             color: #ffffff;
             transition: all 0.25s ease;
-            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.3);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 10px 22px -5px rgba(2, 132, 199, 0.55);
         }
         
         .btn-admin:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 18px rgba(2, 132, 199, 0.4);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 14px 26px -5px rgba(2, 132, 199, 0.65);
             color: #ffffff;
         }
         
@@ -66,20 +98,20 @@
             left: 24px;
             color: white;
             text-decoration: none;
-            opacity: 0.85;
             transition: all 0.2s ease;
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(4px);
-            padding: 8px 18px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(8px);
+            padding: 9px 18px;
             border-radius: 50px;
             font-size: 0.88rem;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
         }
         
         .back-to-site:hover {
-            opacity: 1;
             color: white;
-            background: rgba(255, 255, 255, 0.2);
-            transform: translateX(-2px);
+            background: rgba(255, 255, 255, 0.22);
+            transform: translateY(-2px);
         }
     </style>
 </head>
@@ -88,24 +120,26 @@
         <i class="fas fa-arrow-left me-2"></i>Kembali ke Beranda
     </a>
     
-    <div class="container py-4">
+    <div class="container py-5">
         <div class="row justify-content-center">
-            <div class="col-md-6 col-lg-5">
+            <div class="col-md-7 col-lg-5">
                 <div class="admin-login-card">
                     <div class="admin-header">
-                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="mb-2">
-                            <circle cx="24" cy="14" r="8" fill="#FBBF24" opacity="0.9"/>
-                            <path d="M24 17C18 13 10 14 6 17.5V36C10 33 18 32 24 35C30 32 38 33 42 36V17.5C38 14 30 13 24 17Z" fill="#38BDF8"/>
-                            <path d="M24 17V35" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-                            <path d="M6 39.5C11 37.5 15 40.5 20 38.5C25 36.5 29 39.5 34 37.5C38 36 40 37.5 42 38.5" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
-                        </svg>
+                        <div class="login-emblem-3d">
+                            <svg width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="24" cy="14" r="8" fill="#FBBF24" opacity="0.95"/>
+                                <path d="M24 17C18 13 10 14 6 17.5V36C10 33 18 32 24 35C30 32 38 33 42 36V17.5C38 14 30 13 24 17Z" fill="#38BDF8"/>
+                                <path d="M24 17V35" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M6 39.5C11 37.5 15 40.5 20 38.5C25 36.5 29 39.5 34 37.5C38 36 40 37.5 42 38.5" stroke="#FBBF24" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
                         <h4 class="mb-1 fw-bold">Admin Panel</h4>
                         <p class="mb-0 opacity-75 small">Kamus Bahasa Kei</p>
                     </div>
                     
                     <div class="p-4 p-sm-5">
                         @if ($errors->any())
-                            <div class="alert alert-danger rounded-3 py-2 small mb-4">
+                            <div class="alert alert-danger rounded-3 py-2 small mb-4 shadow-sm border-0">
                                 <ul class="mb-0 ps-3">
                                     @foreach ($errors->all() as $error)
                                         <li>{{ $error }}</li>
@@ -119,12 +153,12 @@
                             
                             <div class="mb-3">
                                 <label for="email" class="form-label small fw-bold text-secondary">Email Administrator</label>
-                                <div class="input-group">
-                                    <span class="input-group-text bg-light border-end-0 rounded-start-pill ps-3">
-                                        <i class="fas fa-user-shield text-muted"></i>
+                                <div class="input-group login-input-group">
+                                    <span class="input-group-text ps-3">
+                                        <i class="fas fa-user-shield text-primary"></i>
                                     </span>
                                     <input type="email" 
-                                           class="form-control rounded-end-pill @error('email') is-invalid @enderror" 
+                                           class="form-control py-2 @error('email') is-invalid @enderror" 
                                            id="email" 
                                            name="email" 
                                            value="{{ old('email') }}" 
@@ -137,18 +171,18 @@
                             
                             <div class="mb-3">
                                 <label for="password" class="form-label small fw-bold text-secondary">Kata Sandi</label>
-                                <div class="input-group">
-                                    <span class="input-group-text bg-light border-end-0 rounded-start-pill ps-3">
-                                        <i class="fas fa-lock text-muted"></i>
+                                <div class="input-group login-input-group">
+                                    <span class="input-group-text ps-3">
+                                        <i class="fas fa-lock text-primary"></i>
                                     </span>
                                     <input type="password" 
-                                           class="form-control @error('password') is-invalid @enderror" 
+                                           class="form-control py-2 @error('password') is-invalid @enderror" 
                                            id="password" 
                                            name="password" 
                                            required 
                                            autocomplete="current-password"
                                            placeholder="••••••••">
-                                    <button class="btn btn-outline-secondary rounded-end-pill px-3 border-start-0" type="button" onclick="togglePassword()">
+                                    <button class="btn px-3" type="button" onclick="togglePassword()">
                                         <i class="fas fa-eye text-muted" id="toggleIcon"></i>
                                     </button>
                                 </div>
@@ -162,13 +196,13 @@
                             </div>
                             
                             <div class="d-grid">
-                                <button type="submit" class="btn btn-admin py-2">
+                                <button type="submit" class="btn btn-admin">
                                     <i class="fas fa-sign-in-alt me-2"></i>Masuk ke Dashboard
                                 </button>
                             </div>
                         </form>
                         
-                        <hr class="my-4 opacity-50">
+                        <hr class="my-4 opacity-25">
                         
                         <div class="text-center">
                             <small class="text-muted">
@@ -188,14 +222,11 @@
         </div>
     </div>
 
-    <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
     <script>
         function togglePassword() {
             const passwordInput = document.getElementById('password');
             const toggleIcon = document.getElementById('toggleIcon');
-            
             if (passwordInput.type === 'password') {
                 passwordInput.type = 'text';
                 toggleIcon.classList.remove('fa-eye');
