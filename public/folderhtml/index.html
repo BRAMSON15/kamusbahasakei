@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamus Digital Indonesia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .search-box {
+            background: white;
+            border-radius: 50px;
+            padding: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .search-input {
+            border: none;
+            outline: none;
+            padding: 15px 25px;
+            font-size: 18px;
+            width: 100%;
+        }
+        
+        .search-btn {
+            background: #667eea;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .feature-card {
+            transition: transform 0.3s ease;
+            border: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stats-section {
+            background: #f8f9fa;
+            padding: 60px 0;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#">
+                <i class="fas fa-book me-2"></i>Kamus Digital
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Kamus</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Kategori</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Tentang</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-4">Kamus Digital Indonesia</h1>
+            <p class="lead mb-5">Temukan arti kata dengan mudah dan cepat dalam bahasa Indonesia</p>
+            
+            <!-- Search Box -->
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="search-box d-flex">
+                        <input type="text" class="search-input flex-grow-1" placeholder="Masukkan kata yang ingin dicari...">
+                        <button class="search-btn">
+                            <i class="fas fa-search me-2"></i>Cari
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col">
+                    <h2 class="fw-bold">Fitur Unggulan</h2>
+                    <p class="text-muted">Nikmati berbagai fitur menarik dari kamus digital kami</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card feature-card h-100 text-center p-4">
+                        <div class="card-body">
+                            <i class="fas fa-search fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Pencarian Cepat</h5>
+                            <p class="card-text">Temukan arti kata dengan pencarian yang cepat dan akurat</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card feature-card h-100 text-center p-4">
+                        <div class="card-body">
+                            <i class="fas fa-volume-up fa-3x text-success mb-3"></i>
+                            <h5 class="card-title">Pelafalan Audio</h5>
+                            <p class="card-text">Dengarkan cara pelafalan kata yang benar dengan audio berkualitas</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card feature-card h-100 text-center p-4">
+                        <div class="card-body">
+                            <i class="fas fa-bookmark fa-3x text-warning mb-3"></i>
+                            <h5 class="card-title">Simpan Favorit</h5>
+                            <p class="card-text">Simpan kata-kata favorit untuk dipelajari kembali nanti</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3">
+                    <div class="stat-number">50K+</div>
+                    <p class="text-muted">Kata dalam Database</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-number">10K+</div>
+                    <p class="text-muted">Pengguna Aktif</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-number">25+</div>
+                    <p class="text-muted">Kategori Kata</p>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-number">99%</div>
+                    <p class="text-muted">Akurasi Pencarian</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Words Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col text-center mb-5">
+                    <h2 class="fw-bold">Kata Populer Hari Ini</h2>
+                    <p class="text-muted">Kata-kata yang paling banyak dicari pengguna</p>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="list-group">
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">Algoritma</h6>
+                                <small class="text-muted">Urutan langkah-langkah logis penyelesaian masalah</small>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">1,234</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">Inovasi</h6>
+                                <small class="text-muted">Pembaharuan atau penemuan baru</small>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">987</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">Kolaborasi</h6>
+                                <small class="text-muted">Kerja sama untuk mencapai tujuan bersama</small>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">756</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="list-group">
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">Digitalisasi</h6>
+                                <small class="text-muted">Proses mengubah informasi ke format digital</small>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">654</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">Sustainable</h6>
+                                <small class="text-muted">Berkelanjutan dan ramah lingkungan</small>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">543</span>
+                        </a>
+                        <a href="#" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">Adaptasi</h6>
+                                <small class="text-muted">Penyesuaian diri terhadap lingkungan</small>
+                            </div>
+                            <span class="badge bg-primary rounded-pill">432</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5><i class="fas fa-book me-2"></i>Kamus Digital</h5>
+                    <p class="text-muted">Platform kamus digital terlengkap untuk membantu Anda memahami bahasa Indonesia dengan lebih baik.</p>
+                </div>
+                <div class="col-md-2">
+                    <h6>Menu</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted text-decoration-none">Beranda</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Kamus</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Kategori</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Tentang</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>Bantuan</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted text-decoration-none">FAQ</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Kontak</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>Ikuti Kami</h6>
+                    <div class="d-flex gap-3">
+                        <a href="#" class="text-muted"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-muted"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-muted"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-muted"><i class="fab fa-youtube fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 Kamus Digital Indonesia. Semua hak dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

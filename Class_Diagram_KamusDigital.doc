@@ -1,0 +1,138 @@
+﻿<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>Class Diagram - Kamus Digital</title>
+<style>
+    body { font-family: 'Calibri', sans-serif; }
+    h1 { text-align: center; color: #2c3e50; }
+    .class-box { border: 1px solid #000; width: 300px; margin-bottom: 20px; border-collapse: collapse; }
+    .class-name { background-color: #f2f2f2; font-weight: bold; text-align: center; padding: 5px; border-bottom: 1px solid #000; }
+    .class-attrs { padding: 5px; border-bottom: 1px solid #000; }
+    .class-methods { padding: 5px; }
+    .relation { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+    <h1>Class Diagram - Sistem Kamus Digital</h1>
+    <p>Dokumen ini memuat spesifikasi kelas (Class Diagram) berdasarkan model relasional pada sistem Kamus Digital.</p>
+
+    <br>
+
+    <table class="class-box">
+        <tr><td class="class-name">User</td></tr>
+        <tr>
+            <td class="class-attrs">
+                - id : BIGINT<br>
+                - name : VARCHAR<br>
+                - email : VARCHAR<br>
+                - password : VARCHAR<br>
+                - role : ENUM('admin', 'user')<br>
+                - email_verified_at : TIMESTAMP<br>
+                - remember_token : VARCHAR<br>
+                - created_at : TIMESTAMP<br>
+                - updated_at : TIMESTAMP
+            </td>
+        </tr>
+        <tr>
+            <td class="class-methods">
+                + favorits() : HasMany<br>
+                + isAdmin() : Boolean<br>
+                + hasFavorited(kataId: Int) : Boolean
+            </td>
+        </tr>
+    </table>
+
+    <table class="class-box">
+        <tr><td class="class-name">Kata</td></tr>
+        <tr>
+            <td class="class-attrs">
+                - id : BIGINT<br>
+                - kategori_id : BIGINT<br>
+                - kata : VARCHAR<br>
+                - slug : VARCHAR<br>
+                - pelafalan : VARCHAR<br>
+                - arti : TEXT<br>
+                - contoh : TEXT<br>
+                - sinonim : VARCHAR<br>
+                - antonim : VARCHAR<br>
+                - etimologi : TEXT<br>
+                - is_active : BOOLEAN<br>
+                - views : INT<br>
+                - created_at : TIMESTAMP<br>
+                - updated_at : TIMESTAMP
+            </td>
+        </tr>
+        <tr>
+            <td class="class-methods">
+                + kategori() : BelongsTo<br>
+                + favorits() : HasMany<br>
+                + isFavoritedBy(userId: Int) : Boolean<br>
+                + incrementViews() : Void<br>
+                + getRelatedWords(limit: Int) : Collection<br>
+                + scopeActive(query: Builder) : Builder<br>
+                + scopeSearch(query: Builder, search: String) : Builder<br>
+                + scopeByKategori(query: Builder, kategoriId: Int) : Builder<br>
+                + scopePopular(query: Builder, limit: Int) : Builder
+            </td>
+        </tr>
+    </table>
+
+    <table class="class-box">
+        <tr><td class="class-name">Kategori</td></tr>
+        <tr>
+            <td class="class-attrs">
+                - id : BIGINT<br>
+                - nama : VARCHAR<br>
+                - slug : VARCHAR<br>
+                - deskripsi : TEXT<br>
+                - icon : VARCHAR<br>
+                - warna : VARCHAR<br>
+                - gambar : VARCHAR<br>
+                - urutan : INT<br>
+                - is_active : BOOLEAN<br>
+                - created_at : TIMESTAMP<br>
+                - updated_at : TIMESTAMP
+            </td>
+        </tr>
+        <tr>
+            <td class="class-methods">
+                + katas() : HasMany<br>
+                + getKatasCountAttribute() : Int<br>
+                + scopeActive(query: Builder) : Builder<br>
+                + scopeOrdered(query: Builder) : Builder
+            </td>
+        </tr>
+    </table>
+
+    <table class="class-box">
+        <tr><td class="class-name">Favorit</td></tr>
+        <tr>
+            <td class="class-attrs">
+                - id : BIGINT<br>
+                - user_id : BIGINT<br>
+                - kata_id : BIGINT<br>
+                - created_at : TIMESTAMP<br>
+                - updated_at : TIMESTAMP
+            </td>
+        </tr>
+        <tr>
+            <td class="class-methods">
+                + user() : BelongsTo<br>
+                + kata() : BelongsTo<br>
+                + toggle(userId: Int, kataId: Int) : Boolean
+            </td>
+        </tr>
+    </table>
+
+    <br>
+    <h3>Relasi Antar Kelas (Relationships)</h3>
+    <ul>
+        <li><strong>User (1) - (N) Favorit</strong> : Satu user dapat menyimpan banyak kata favorit.</li>
+        <li><strong>Kata (1) - (N) Favorit</strong> : Satu kata dapat difavoritkan oleh banyak user.</li>
+        <li><strong>Kategori (1) - (N) Kata</strong> : Satu kategori memiliki banyak kata di dalamnya.</li>
+    </ul>
+
+</body>
+</html>
