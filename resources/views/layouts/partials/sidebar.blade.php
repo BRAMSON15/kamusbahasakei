@@ -1,5 +1,5 @@
 <div class="d-flex flex-column justify-content-between text-white p-3 sidebar-kei" 
-     style="width: 265px; min-height: 100vh; background: linear-gradient(180deg, #09152b 0%, #0f2242 52%, #0c2b54 100%); border-right: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 8px 0 30px rgba(9, 21, 43, 0.25);">
+     style="background: linear-gradient(180deg, #09152b 0%, #0f2242 52%, #0c2b54 100%); border-right: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 8px 0 30px rgba(9, 21, 43, 0.25);">
     
     <div>
         <!-- Brand Header (Elevated Glass Card) -->

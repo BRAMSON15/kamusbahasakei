@@ -33,7 +33,9 @@
             --kei-shadow-lg: 0 20px 42px -10px rgba(12, 43, 84, 0.14), 0 8px 18px -4px rgba(12, 43, 84, 0.06);
         }
         
-        body {
+        html, body {
+            height: 100%;
+            overflow: hidden;
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--kei-body-bg);
             color: #1e293b;
@@ -41,13 +43,33 @@
         
         .main-wrapper {
             display: flex;
-            min-height: 100vh;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar-kei {
+            width: 265px;
+            height: 100vh;
+            flex-shrink: 0;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+        }
+        .sidebar-kei::-webkit-scrollbar {
+            width: 5px;
+        }
+        .sidebar-kei::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 999px;
         }
         
         .main-content {
             flex-grow: 1;
             min-width: 0;
+            height: 100vh;
+            overflow-y: auto;
             overflow-x: hidden;
+            scroll-behavior: smooth;
             background:
                 radial-gradient(circle at 92% 6%, rgba(56, 189, 248, 0.13) 0%, transparent 38%),
                 radial-gradient(circle at 8% 88%, rgba(2, 132, 199, 0.08) 0%, transparent 36%),
